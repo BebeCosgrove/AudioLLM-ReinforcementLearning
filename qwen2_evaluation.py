@@ -485,66 +485,66 @@ def run_evaluation():
     # Baseline Qwen2-Audio model
     # --------------------------------------------------
 
-    # baseline_loader = create_loader(data)
+    baseline_loader = create_loader(data)
 
-    # baseline_processor = (
-    #     AutoProcessor.from_pretrained(
-    #         LOCAL_MODEL_PATH,
-    #         cache_dir=CACHE_DIR,
-    #         trust_remote_code=True,
-    #     )
-    # )
+    baseline_processor = (
+        AutoProcessor.from_pretrained(
+            LOCAL_MODEL_PATH,
+            cache_dir=CACHE_DIR,
+            trust_remote_code=True,
+        )
+    )
 
-    # baseline_model = (
-    #     Qwen2AudioForConditionalGeneration
-    #     .from_pretrained(
-    #         LOCAL_MODEL_PATH,
-    #         torch_dtype=torch.bfloat16,
-    #         cache_dir=CACHE_DIR,
-    #         trust_remote_code=True,
-    #     )
-    # )
+    baseline_model = (
+        Qwen2AudioForConditionalGeneration
+        .from_pretrained(
+            LOCAL_MODEL_PATH,
+            torch_dtype=torch.bfloat16,
+            cache_dir=CACHE_DIR,
+            trust_remote_code=True,
+        )
+    )
 
-    # baseline_model.config.use_cache = True
+    baseline_model.config.use_cache = True
 
-    # baseline_model, baseline_loader = (
-    #     accelerator.prepare(
-    #         baseline_model,
-    #         baseline_loader,
-    #     )
-    # )
+    baseline_model, baseline_loader = (
+        accelerator.prepare(
+            baseline_model,
+            baseline_loader,
+        )
+    )
 
-    # baseline_unwrapped_model = (
-    #     accelerator.unwrap_model(
-    #         baseline_model
-    #     )
-    # )
+    baseline_unwrapped_model = (
+        accelerator.unwrap_model(
+            baseline_model
+        )
+    )
 
-    # accelerator.print(
-    #     "Starting baseline evaluation"
-    # )
+    accelerator.print(
+        "Starting baseline evaluation"
+    )
 
-    # baseline_accuracy = evaluate(
-    #     model=baseline_model,
-    #     unwrapped_model=baseline_unwrapped_model,
-    #     processor=baseline_processor,
-    #     loader=baseline_loader,
-    #     accelerator=accelerator,
-    #     output_prefix="baseline",
-    # )
+    baseline_accuracy = evaluate(
+        model=baseline_model,
+        unwrapped_model=baseline_unwrapped_model,
+        processor=baseline_processor,
+        loader=baseline_loader,
+        accelerator=accelerator,
+        output_prefix="baseline",
+    )
 
-    # # Free the baseline before loading another full model.
-    # accelerator.wait_for_everyone()
+    # Free the baseline before loading another full model.
+    accelerator.wait_for_everyone()
 
-    # del baseline_unwrapped_model
-    # del baseline_model
-    # del baseline_loader
-    # del baseline_processor
+    del baseline_unwrapped_model
+    del baseline_model
+    del baseline_loader
+    del baseline_processor
 
-    # accelerator.free_memory()
-    # torch.cuda.empty_cache()
+    accelerator.free_memory()
+    torch.cuda.empty_cache()
 
-    # accelerator.wait_for_everyone()
+    accelerator.wait_for_everyone()
 
     # --------------------------------------------------
     # Qwen2-Audio mDPO model
@@ -623,11 +623,11 @@ def run_evaluation():
             flush=True,
         )
 
-        # print(
-        #     f"Baseline overall accuracy: "
-        #     f"{baseline_accuracy['overall_accuracy']:.4f}",
-        #     flush=True,
-        # )
+        print(
+            f"Baseline overall accuracy: "
+            f"{baseline_accuracy['overall_accuracy']:.4f}",
+            flush=True,
+        )
 
         print(
             f"mDPO overall accuracy: "
@@ -635,11 +635,11 @@ def run_evaluation():
             flush=True,
         )
 
-        # print(
-        #     f"Baseline domain-average accuracy: "
-        #     f"{baseline_accuracy['domain_average_accuracy']:.4f}",
-        #     flush=True,
-        # )
+        print(
+            f"Baseline domain-average accuracy: "
+            f"{baseline_accuracy['domain_average_accuracy']:.4f}",
+            flush=True,
+        )
 
         print(
             f"mDPO domain-average accuracy: "

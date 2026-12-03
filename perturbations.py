@@ -14,8 +14,11 @@ Each perturbation targets specific audio features:
 """
 
 import numpy as np
+import os
 import librosa
 import scipy.signal as signal
+import json
+import soundfile as sf
 from scipy.ndimage import gaussian_filter1d
 from enum import Enum, auto
 from typing import Dict, Callable, Optional, Any, List, Tuple
@@ -1210,82 +1213,78 @@ if __name__ == "__main__":
 
 
     # ============================================================
-# TRIPLE MIXED PERTURBATION
-# Reverse + Random Noise + Frequency Masking
-# ============================================================
+    # TRIPLE MIXED PERTURBATION
+    # Reverse + Random Noise + Frequency Masking
+    # ============================================================
 
-INPUT_JSON = (
-    "/data/not_backed_up/cosgrv/af3_project/dcase_2025/"
-    "2025_DCASE_AudioQA/perturbed_datasets/"
-    "dcase_train_no_audio_final.json"
-)
+    INPUT_JSON = (
+        "/data/not_backed_up/cosgrv/af3_project/ah_existence/perturbed_datasets/ah_existence_no_audio_train.json"
+    )
 
-OUTPUT_JSON = (
-    "/data/not_backed_up/cosgrv/af3_project/dcase_2025/"
-    "2025_DCASE_AudioQA/perturbed_datasets/"
-    "dcase_train_triple_mixed2_final.json"
-)
+    OUTPUT_JSON = (
+        "/data/not_backed_up/cosgrv/af3_project/ah_existence/perturbed_datasets/"
+        "ah_existence_freq_mask_train.json"
+    )
 
-OUTPUT_AUDIO_DIR = (
-    "/data/not_backed_up/cosgrv/af3_project/dcase_2025/"
-    "2025_DCASE_AudioQA/perturbed_audio/"
-    "dcase_triple_mixed"
-)
+    OUTPUT_AUDIO_DIR = (
+        "/data/not_backed_up/cosgrv/af3_project/ah_existence/perturbed_audio"
+    )
 
-os.makedirs(OUTPUT_AUDIO_DIR, exist_ok=True)
+    os.makedirs(OUTPUT_AUDIO_DIR, exist_ok=True)
 
-print("start")
+    print("start")
 
-with open(INPUT_JSON) as f:
-    print("opened json")
-    data = json.load(f)
+    with open(INPUT_JSON) as f:
+        print("opened json")
+        data = json.load(f)
 
-print("loaded json")
+    print("loaded json")
 
-new_data = []
+    new_data = []
 
 
-# ------------------------------------------------------------
-# Create the three perturbation functions
-# ------------------------------------------------------------
+    # ------------------------------------------------------------
+    # Create the three perturbation functions
+    # ------------------------------------------------------------
 
-# Each original observation will produce THREE new observations
-perturbation_configs = [
-    (Perturbation.REVERSE, "full"),
-    (Perturbation.NOISE, "weak"),
-    (Perturbation.FREQ_MASK, "heavy"),
-]
+    # Each original observation will produce THREE new observations
 
 
-for i, item in enumerate(data):
+    for i, item in enumerate(data):
 
-    if i % 100 == 0:
-        print(f"Processing {i}/{len(data)}")
-
-    audio_path = item["audio_url"]
-
-    try:
-        audio, _ = librosa.load(
-            audio_path,
-            sr=16000,
-            mono=True,
-        )
-
-    except Exception as e:
-        print(f"Failed to load {audio_path}: {e}")
-        continue
+        if i % 100 == 0:
+            print(f"Processing {i}/{len(data)}")
 
 
-    # Create THREE observations from this original observation
-    for pert_type, setting in perturbation_configs:
+        BASE_DIR = "/data/not_backed_up/cosgrv/af3_project/ah_existence/beaf_audio"
+        audio_path = os.path.join(BASE_DIR, item["path"])
+
+        
+
+        try:
+            audio, _ = librosa.load(
+                audio_path,
+                sr=16000,
+                mono=True,
+            )
+
+        except Exception as e:
+            print(f"Failed to load {audio_path}: {e}")
+            continue
+
+
+        # Create THREE observations from this original observation
+        
+
+        pert_type = Perturbation.FREQ_MASK
 
         pert_fn = get_perturbation(
             pert_type,
-            setting,
+            setting = "heavy",
             sr=16000,
         )
 
-        # Apply ONLY this perturbation
+        # Turns entire waveform into zeros
         pert_audio = pert_fn(audio)
 
         stem = os.path.splitext(
@@ -1294,7 +1293,7 @@ for i, item in enumerate(data):
 
         pert_path = os.path.join(
             OUTPUT_AUDIO_DIR,
-            f"{stem}_{pert_type.name.lower()}.wav",
+            f"{stem}_freq_mask.wav",
         )
 
         sf.write(
@@ -1303,24 +1302,16 @@ for i, item in enumerate(data):
             16000,
         )
 
-
-        # Make a NEW observation
         new_item = item.copy()
 
         new_item["perturbed_path"] = pert_path
         new_item["perturbation"] = pert_type.name
-        new_item["perturbation_setting"] = setting
+        new_item["perturbation_setting"] = None
 
         new_data.append(new_item)
 
-
-# Save tripled dataset
-with open(OUTPUT_JSON, "w") as f:
-    json.dump(
-        new_data,
-        f,
-        indent=2,
-    )
+    with open(OUTPUT_JSON, "w") as f:
+        json.dump(new_data, f, indent=2)
 
 print(f"Original observations: {len(data)}")
 print(f"New observations: {len(new_data)}")

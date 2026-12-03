@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "model": "qwen2",
+    "model_path": "Qwen/Qwen2-Audio-7B-Instruct",
+    "split": "test",
+    "perturbation": "noise",
+    "alpha": 0.5,
+    "weights": "base (no mDPO adapter)",
+    "processes": 1
+  },
+  "overall": {
+    "accuracy": 0.5,
+    "correct": 4,
+    "total": 8
+  },
+  "domain_average_accuracy": 0.2857142857142857,
+  "accuracy_by_subset": {
+    "Complex": {
+      "accuracy": 0.5714285714285714,
+      "correct": 4,
+      "total": 7
+    },
+    "Temporal": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "total": 1
+    }
+  },
+  "accuracy_by_question_type": {
+    "both": {
+      "accuracy": 0.5714285714285714,
+      "correct": 4,
+      "total": 7
+    },
+    "sound detection": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "total": 1
+    }
+  },
+  "deduplicated": {
+    "overall": {
+      "accuracy": 0.5,
+      "correct": 4,
+      "total": 8
+    },
+    "domain_average_accuracy": 0.2857142857142857,
+    "accuracy_by_subset": {
+      "Complex": {
+        "accuracy": 0.5714285714285714,
+        "correct": 4,
+        "total": 7
+      },
+      "Temporal": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 1
+      }
+    },
+    "accuracy_by_question_type": {
+      "both": {
+        "accuracy": 0.5714285714285714,
+        "correct": 4,
+        "total": 7
+      },
+      "sound detection": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "dev_audio_00505",
+      "question": "What does the stressed syllable in 'la belle' suggest about the speaker's focus?",
+      "question_type": "both",
+      "subset": "Complex",
+      "answer": "B. Emphasizing the product's quality",
+      "prediction": "B",
+      "pred_letter": "B",
+      "gt_letter": "B",
+      "correct": true,
+      "audio_url": "/data/not_backed_up/cosgrv/af3_project/dcase_2025/2025_DCASE_AudioQA/local_audio_path/dev/audio_00505.wav",
+      "row": 0
+    },
+    {
+      "id": "dev_audio_0001437",
+      "question": "What creates the lively atmosphere?",
+      "question_type": "both",
+      "subset": "Complex",
+      "answer": "A. Laughter and talking",
+      "prediction": "A",
+      "pred_letter": "A",
+      "gt_letter": "A",
+      "correct": true,
+      "audio_url": "/data/not_backed_up/cosgrv/af3_project/dcase_2025/2025_DCASE_AudioQA/local_audio_path/dev/audio_0001437.wav",
+      "row": 1
+    },
+    {
+      "id": "dev_audio_00636",
+      "question": "What action is being considered to change the environment?",
+      "question_type": "both",
+      "subset": "Complex",
+      "answer": "C. Turning on a light",
+      "prediction": "C",
+      "pred_letter": "C",
+      "gt_letter": "C",
+      "correct": true,
+      "audio_url": "/data/not_backed_up/cosgrv/af3_project/dcase_2025/2025_DCASE_AudioQA/local_audio_path/dev/audio_00636.wav",
+      "row": 2
+    },
+    {
+      "id": "dev_audio_00645",
+      "question": "Based on the audio, what type of environment is likely depicted by the sounds of a lively crowd and electronic game noises?",
+      "question_type": "both",
+      "subset": "Complex",
+      "answer": "C. Arcade",
+      "prediction": "C",
+      "pred_letter": "C",
+      "gt_letter": "C",
+      "correct": true,
+      "audio_url": "/data/not_backed_up/cosgrv/af3_project/dcase_2025/2025_DCASE_AudioQA/local_audio_path/dev/audio_00645.wav",
+      "row": 3
+    },
+    {
+      "id": "dev_audio_00290",
+      "question": "In which of the following time intervals, does the maximum amplitude occur?",
+      "question_type": "both",
+      "subset": "Complex",
+      "answer": "D. [11, 17]",
+      "prediction": "C",
+      "pred_letter": "C",
+      "gt_letter": "D",
+      "correct": false,
+      "audio_url": "/data/not_backed_up/cosgrv/af3_project/dcase_2025/2025_DCASE_AudioQA/local_audio_path/dev/audio_00290.wav",
+      "row": 4
+    },
+    {
+      "id": "dev_audio_0001418",
+      "question": "Why is the horn honking?",
+      "question_type": "both",
+      "subset": "Complex",
+      "answer": "A. Warning of imminent danger",
+      "prediction": "C",
+      "pred_letter": "C",
+      "gt_letter": "A",
+      "correct": false,
+      "audio_url": "/data/not_backed_up/cosgrv/af3_project/dcase_2025/2025_DCASE_AudioQA/local_audio_path/dev/audio_0001418.wav",
+      "row": 5
+    },
+    {
+      "id": "fold2-b-0141",
+      "question": "What is the duration of the clearthroat sound?",
+      "question_type": "sound detection",
+      "subset": "Temporal",
+      "answer": "B. 0.7s",
+      "prediction": "C",
+      "pred_letter": "C",
+      "gt_letter": "B",
+      "correct": false,
+      "audio_url": "/data/not_backed_up/cosgrv/af3_project/dcase_2025/2025_DCASE_AudioQA/local_audio_path/dev/fold2-b-0141.wav",
+      "row": 6
+    },
+    {
+      "id": "dev_audio_01307",
+      "question": "What is the total number of times the Glass breaking happens?",
+      "question_type": "both",
+      "subset": "Complex",
+      "answer": "C. Three",
+      "prediction": "D",
+      "pred_letter": "D",
+      "gt_letter": "C",
+      "correct": false,
+      "audio_url": "/data/not_backed_up/cosgrv/af3_project/dcase_2025/2025_DCASE_AudioQA/local_audio_path/dev/audio_01307.wav",
+      "row": 7
+    }
+  ]
+}
