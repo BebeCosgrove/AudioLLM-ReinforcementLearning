@@ -400,7 +400,7 @@ def mdpo_loss(
     audio_conditional_logits = audio_conditional_pi_logratios - audio_conditional_ref_logratios  # audio-conditional preference
 
     anchor_logits = policy_chosen_logps - reference_chosen_logps  # anchored preference
-
+ 
     # mDPO 
     losses = -(torch.nn.functional.logsigmoid(beta * anchor_logits)) \
             -torch.nn.functional.logsigmoid(beta * audio_conditional_logits) \
